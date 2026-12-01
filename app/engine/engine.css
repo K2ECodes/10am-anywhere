@@ -272,7 +272,7 @@
 
 
 /* ===================== App shell (sidebar + pages) ===================== */
-.eng { --side: 272px; --sans: var(--eng-sans), Helvetica, Arial, sans-serif; }
+.eng { --side: 272px; --eng-sans: 'Instrument Sans'; --sans: var(--eng-sans), Helvetica, Arial, sans-serif; }
 .eng-app { display: grid; grid-template-columns: var(--side) 1fr; min-height: 100vh; }
 .eng-side {
   position: sticky; top: 0; height: 100vh; overflow-y: auto; background: #fff; border-right: 1px solid var(--line);

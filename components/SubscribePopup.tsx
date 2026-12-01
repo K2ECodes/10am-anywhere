@@ -1,12 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Instrument_Sans } from "next/font/google";
 import FlodeskForm, { MEMBER_EVENT } from "./FlodeskForm";
 
 // The founders' popup, as designed (Subscriber Pop-ups 2): black panel, script
 // headline, the three founders' photo (right on desktop, on top on mobile).
-const sans = Instrument_Sans({ subsets: ["latin"], weight: ["400", "500"], display: "swap" });
 
 // Shown once per visit (session), 3s after the site opens, to visitors who are
 // not yet members. Becoming one anywhere sets the `nl_ok` cookie, which both
@@ -68,7 +66,7 @@ export default function SubscribePopup() {
         if (e.target === e.currentTarget) setOpen(false);
       }}
     >
-      <div className={`subpop-panel ${sans.className}`}>
+      <div className="subpop-panel">
         <button className="subpop-close" onClick={() => setOpen(false)} aria-label="Close">
           <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
             <path d="M5 5l14 14M19 5L5 19" stroke="currentColor" strokeWidth="1.4" fill="none" />

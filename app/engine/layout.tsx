@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Instrument_Sans } from "next/font/google";
 import "./engine.css";
 import EngineShell, { type Badges } from "@/components/engine/EngineShell";
 import { getChannels, getSource, listDrafts, listReferences } from "@/lib/engine/store";
@@ -9,8 +8,6 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-// A clean sans for the controls (menu, buttons, labels); the 10am serif stays for headings and copy.
-const sans = Instrument_Sans({ subsets: ["latin"], weight: ["400", "500"], display: "swap", variable: "--eng-sans" });
 
 async function badges(): Promise<Badges> {
   try {
@@ -27,7 +24,7 @@ async function badges(): Promise<Badges> {
 
 export default async function EngineLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className={`eng ${sans.variable}`}>
+    <div className="eng">
       <EngineShell badges={await badges()}>{children}</EngineShell>
     </div>
   );
