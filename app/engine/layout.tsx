@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 // A clean sans for the controls (menu, buttons, labels); the 10am serif stays for headings and copy.
-const sans = Instrument_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], display: "swap", variable: "--eng-sans" });
+const sans = Instrument_Sans({ subsets: ["latin"], weight: ["400", "500"], display: "swap", variable: "--eng-sans" });
 
 async function badges(): Promise<Badges> {
   try {
