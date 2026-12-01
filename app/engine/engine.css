@@ -280,3 +280,9 @@
 @media (max-width: 900px) {
   .eng-chan-addrow, .eng-ref-cols, .eng-ref-body { grid-template-columns: 1fr; }
 }
+
+/* Drafts from earlier posts, under the review board */
+.eng-earlier { margin-top: 24px; font-size: 14px; }
+.eng-earlier summary { cursor: pointer; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-soft); }
+.eng-earlier ul { list-style: none; padding: 0; margin: 12px 0 0; border-top: 1px solid var(--line); }
+.eng-earlier li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }

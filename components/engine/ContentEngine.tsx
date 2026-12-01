@@ -101,8 +101,12 @@ export default function ContentEngine({ source, initialDrafts }: { source: Sourc
     return () => clearTimeout(t);
   }, [toast]);
 
-  const counts = useMemo(() => Object.fromEntries(TABS.map((t) => [t.id, drafts.filter((d) => d.status === t.id).length])), [drafts]);
-  const shown = drafts
+  // The board is about the current post. Drafts written for an earlier post are
+  // kept, but listed separately: their slides point at that post's images.
+  const current = useMemo(() => drafts.filter((d) => !source || d.sourceCode === source.code), [drafts, source]);
+  const earlier = useMemo(() => drafts.filter((d) => source && d.sourceCode !== source.code), [drafts, source]);
+  const counts = useMemo(() => Object.fromEntries(TABS.map((t) => [t.id, current.filter((d) => d.status === t.id).length])), [current]);
+  const shown = current
     .filter((d) => d.status === tab)
     .sort((a, b) => ORDER.indexOf(a.format) - ORDER.indexOf(b.format) || b.createdAt.localeCompare(a.createdAt));
 
@@ -249,7 +253,7 @@ export default function ContentEngine({ source, initialDrafts }: { source: Sourc
         </div>
 
         {shown.length === 0 ? (
-          <div className="eng-empty">Nothing here right now.</div>
+          <div className="eng-empty">{current.length === 0 && tab === "review" ? "No drafts for this post yet. Use the buttons above to draft the TikTok, Threads and newsletter versions." : "Nothing here right now."}</div>
         ) : (
           <div className="eng-drafts">
             {shown.map((d) => {
@@ -321,6 +325,19 @@ export default function ContentEngine({ source, initialDrafts }: { source: Sourc
             })}
           </div>
         )}
+        {earlier.length ? (
+          <details className="eng-earlier">
+            <summary>Earlier posts · {earlier.length} draft{earlier.length === 1 ? "" : "s"}</summary>
+            <ul>
+              {earlier.map((d) => (
+                <li key={d._id}>
+                  <span>{FORMATS[d.format].label}</span>
+                  <span className="eng-meta" style={{ margin: 0 }}>{fmtDate(d.createdAt)} · {d.status}</span>
+                </li>
+              ))}
+            </ul>
+          </details>
+        ) : null}
       </section>
       {toast ? <div className="eng-toast" role="status">{toast}</div> : null}
     </>
