@@ -1,4 +1,5 @@
 import { getSource, listDrafts } from "@/lib/engine/store";
+import { schedchieAccounts } from "@/lib/engine/schedchie";
 import { VOICE_GUIDE, DISCLOSURE } from "@/lib/engine/voice";
 import ContentEngine from "@/components/engine/ContentEngine";
 import PageHead, { HowItWorks } from "@/components/engine/PageHead";
@@ -6,14 +7,14 @@ import PageHead, { HowItWorks } from "@/components/engine/PageHead";
 export const dynamic = "force-dynamic";
 
 export default async function ContentEnginePage() {
-  const [source, drafts] = await Promise.all([getSource(), listDrafts()]);
+  const [source, drafts, accounts] = await Promise.all([getSource(), listDrafts(), schedchieAccounts()]);
   return (
     <>
       <PageHead
         title="Post drafts"
         desc="Your newest Instagram post, adapted for TikTok, Threads and the newsletter. Draft a version, then approve it, send it back or reject it."
       />
-      <ContentEngine source={source} initialDrafts={drafts} />
+      <ContentEngine source={source} initialDrafts={drafts} accounts={accounts ?? []} />
 
       <HowItWorks>
         <div className="eng-gates">

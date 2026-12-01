@@ -48,6 +48,8 @@ export type Draft = {
   decidedBy: string | null;
   version: number;
   generatedBy: "engine" | "team";
+  // Set when an approved piece is scheduled in Schedchie.
+  schedule: null | { postId: string | null; accountId: string; handle: string; platform: string; at: string; firstPostOnly?: boolean; by?: string | null };
 };
 
 export async function getSource(): Promise<Source | null> {
@@ -99,6 +101,7 @@ const toDraft = (d: any): Draft => ({
   decidedBy: d.decidedBy ?? null,
   version: d.version ?? 1,
   generatedBy: d.generatedBy ?? "engine",
+  schedule: d.schedule ?? null,
 });
 
 function safeJson(s: unknown): Record<string, unknown> {
@@ -131,7 +134,7 @@ export async function createDraft(d: { format: Format; content: object; sourceCo
   return toDraft(doc);
 }
 
-export async function updateDraft(id: string, set: Partial<{ status: Status; note: string | null; decidedBy: string | null; content: object }>) {
+export async function updateDraft(id: string, set: Partial<{ status: Status; note: string | null; decidedBy: string | null; content: object; schedule: Draft["schedule"] }>) {
   const patch: Record<string, unknown> = { ...set };
   if (set.content) patch.content = JSON.stringify(set.content);
   if (set.status) patch.decidedAt = new Date().toISOString();

@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useState } from "react";
 import type { Draft, Source, Status, Format } from "@/lib/engine/store";
 import { FORMATS, runChecks } from "@/lib/engine/voice";
+import SchedulePanel from "./SchedulePanel";
+import type { SchedAccount } from "@/lib/engine/schedchie";
 
 const REVIEWERS = ["Silke", "Alexandra", "Corinna", "Pepa"];
 const TABS: { id: Status; label: string }[] = [
@@ -83,7 +85,7 @@ function DraftBody({ d, slides }: { d: Draft; slides: string[] }) {
 }
 /* eslint-enable @typescript-eslint/no-explicit-any */
 
-export default function ContentEngine({ source, initialDrafts }: { source: Source | null; initialDrafts: Draft[] }) {
+export default function ContentEngine({ source, initialDrafts, accounts = [] }: { source: Source | null; initialDrafts: Draft[]; accounts?: SchedAccount[] }) {
   const [drafts, setDrafts] = useState(initialDrafts);
   const [tab, setTab] = useState<Status>("review");
   const [reviewer, setReviewer] = useState("Silke");
@@ -303,9 +305,12 @@ export default function ContentEngine({ source, initialDrafts }: { source: Sourc
                         <button className="eng-btn quiet" disabled={isBusy} onClick={() => move(d, "review", null)}>Back to review</button>
                       </div>
                     ) : null}
+                    {d.status === "approved" && d.format !== "email" ? (
+                      <SchedulePanel d={d} accounts={accounts} slides={source?.slides ?? []} reviewer={reviewer} onDone={(n) => { replace(n); setToast("Scheduled. It's in Schedchie now."); }} />
+                    ) : null}
                     {d.status === "approved" ? (
-                      <div className="eng-btns">
-                        <button className="eng-btn" onClick={() => copy(d)}>Copy for {FORMATS[d.format].label}</button>
+                      <div className="eng-btns" style={{ marginTop: 10 }}>
+                        <button className={`eng-btn${d.format === "email" ? "" : " ghost"}`} onClick={() => copy(d)}>Copy for {FORMATS[d.format].label}</button>
                         {d.format === "tiktok" ? (
                           <button className="eng-btn ghost" onClick={() => downloadSlides(d)}>Download slides</button>
                         ) : null}

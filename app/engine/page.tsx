@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getChannels, getSource, listDrafts, listReferences } from "@/lib/engine/store";
+import { schedchieAccounts } from "@/lib/engine/schedchie";
 import { FORMATS } from "@/lib/engine/voice";
 import Icon, { type IconName } from "@/components/engine/Icons";
 
@@ -18,7 +19,11 @@ const ACTIONS: { href: string; icon: IconName; title: string; text: string }[] =
 ];
 
 export default async function EngineHome() {
-  const [source, drafts, refs, channels] = await Promise.all([getSource(), listDrafts(), listReferences(), getChannels()]);
+  const [source, drafts, refs, manual, live] = await Promise.all([getSource(), listDrafts(), listReferences(), getChannels(), schedchieAccounts()]);
+  // Accounts as Schedchie reports them when it's connected; otherwise the manual list.
+  const channels = live
+    ? live.map((a) => ({ _key: a.accountId, platform: a.platform, handle: a.username, status: a.healthy ? "connected" : "ready" }))
+    : manual.map((c) => ({ _key: c._key, platform: c.platform as string, handle: c.handle, status: c.status as string }));
   const hour = Number(new Date().toLocaleString("en-GB", { hour: "numeric", hour12: false, timeZone: "Europe/Berlin" }));
   const hello = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
 
