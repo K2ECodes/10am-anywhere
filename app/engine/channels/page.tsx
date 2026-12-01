@@ -1,5 +1,6 @@
 import { getChannels, getSource } from "@/lib/engine/store";
 import Channels from "@/components/engine/Channels";
+import PageHead from "@/components/engine/PageHead";
 
 export const dynamic = "force-dynamic";
 
@@ -23,15 +24,11 @@ export default async function ChannelsPage() {
 
   return (
     <>
-      <div className="eng-kicker">Setup · Channels and connections</div>
-      <h1 className="eng-h1">Your accounts, connected once.</h1>
-      <p className="eng-lede">
-        The engine schedules approved pieces straight to your accounts through Schedchie. Each account is connected by
-        whoever owns it, by signing in on the platform itself. Nobody shares a password, and nothing goes out until one of
-        you has approved it.
-      </p>
-
-      <section className="eng-section">
+      <PageHead
+        title="Channels"
+        desc="Connect each account once by signing in on the platform itself. Nobody shares a password, and nothing is posted until one of you approves it."
+      />
+      <section>
         <h2 className="eng-h2">Social accounts</h2>
         <p className="eng-h2-sub">
           {connected} of {accounts.length} connected. To connect one: open its link while logged in to that account, approve

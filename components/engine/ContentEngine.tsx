@@ -178,8 +178,8 @@ export default function ContentEngine({ source, initialDrafts }: { source: Sourc
     <>
       {/* The flow: what 10am already makes, connected to the channels */}
       <section className="eng-section">
-        <h2 className="eng-h2">How it connects</h2>
-        <p className="eng-h2-sub">The post you already published, the edit it sells, and the three channels it should reach. Every link carries tracking, so you can see which channel drives clicks.</p>
+        <h2 className="eng-h2">1. Make the drafts</h2>
+        <p className="eng-h2-sub">Your latest post and the edit it sells. Press Draft next to a channel and the version appears on the review board below.</p>
         <div className="eng-flow">
           <div className="eng-card">
             <div className="eng-meta">1 · Instagram · {source ? fmtDate(source.postedAt) : "not synced"}</div>
@@ -233,7 +233,7 @@ export default function ContentEngine({ source, initialDrafts }: { source: Sourc
       <section className="eng-section">
         <div className="eng-toolbar">
           <div>
-            <h2 className="eng-h2">Review board</h2>
+            <h2 className="eng-h2">2. Review board</h2>
             <p className="eng-h2-sub" style={{ marginBottom: 0 }}>Every draft waits here. Approve it, send it back with a note, or reject it.</p>
           </div>
           <label>

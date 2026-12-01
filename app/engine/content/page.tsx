@@ -1,6 +1,7 @@
 import { getSource, listDrafts } from "@/lib/engine/store";
 import { VOICE_GUIDE, DISCLOSURE } from "@/lib/engine/voice";
 import ContentEngine from "@/components/engine/ContentEngine";
+import PageHead, { HowItWorks } from "@/components/engine/PageHead";
 
 export const dynamic = "force-dynamic";
 
@@ -8,21 +9,20 @@ export default async function ContentEnginePage() {
   const [source, drafts] = await Promise.all([getSource(), listDrafts()]);
   return (
     <>
-      <div className="eng-kicker">Deliverable 02 · Phase Two · The Content Engine</div>
-      <h1 className="eng-h1">Write it once. Say it everywhere, in your voice.</h1>
-      <p className="eng-lede">
-        Each week the engine picks up your newest Instagram post, finds the edit it sells, and drafts a TikTok, a Threads
-        conversation and a newsletter section from it. You see every word before anything goes out.
-      </p>
-
-      <div className="eng-gates">
-        <div><b>1. It listens</b>Your latest @10am_anywhere post is pulled in automatically and linked to its edit on the site.</div>
-        <div><b>2. It drafts</b>The drafting assistant writes each format in the 10am voice, with your real products and prices.</div>
-        <div><b>3. It checks</b>Every draft is checked against the voice guide and the Anzeige rule before you see it.</div>
-        <div><b>4. You decide</b>Approve, reject or send it back with a note. Only approved pieces can be copied out to post.</div>
-      </div>
-
+      <PageHead
+        title="Post drafts"
+        desc="Your newest Instagram post, adapted for TikTok, Threads and the newsletter. Draft a version, then approve it, send it back or reject it."
+      />
       <ContentEngine source={source} initialDrafts={drafts} />
+
+      <HowItWorks>
+        <div className="eng-gates">
+          <div><b>1. It listens</b>Your latest @10am_anywhere post is pulled in automatically and linked to its edit on the site.</div>
+          <div><b>2. It drafts</b>The drafting assistant writes each format in the 10am voice, with your real products and prices.</div>
+          <div><b>3. It checks</b>Every draft is checked against the voice guide and the Anzeige rule before you see it.</div>
+          <div><b>4. You decide</b>Approve, reject or send it back with a note. Only approved pieces can be copied out to post.</div>
+        </div>
+      </HowItWorks>
 
       <section className="eng-section">
         <h2 className="eng-h2">The voice the assistant writes in</h2>

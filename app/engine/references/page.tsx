@@ -1,6 +1,7 @@
 import { getSource, listEditsWithProducts, listReferences } from "@/lib/engine/store";
 import { kieOn } from "@/lib/engine/kie";
 import References from "@/components/engine/References";
+import PageHead from "@/components/engine/PageHead";
 
 export const dynamic = "force-dynamic";
 
@@ -8,14 +9,11 @@ export default async function ReferencesPage() {
   const [refs, edits, source] = await Promise.all([listReferences(), listEditsWithProducts(8), getSource()]);
   return (
     <>
-      <div className="eng-kicker">Deliverable 02 · Content Engine · Reference studio</div>
-      <h1 className="eng-h1">Seen something you love? Make it yours.</h1>
-      <p className="eng-lede">
-        Paste a link or drop a screenshot of any post or reel. The engine works out why it works, the format, the pacing,
-        the framing, and makes a 10am version of it with your real products: the image, the slides or the scenes, the
-        caption and, for video, a voiceover in Silke&apos;s voice. Every piece waits for your approval.
-      </p>
-      <section className="eng-section" style={{ marginTop: 40 }}>
+      <PageHead
+        title="References"
+        desc="Upload a screenshot or paste a link to any post or reel you love. The engine makes a 10am version with your real products, ready for your approval."
+      />
+      <section>
         <References
           initial={refs}
           edits={edits.map((e) => ({ slug: e.slug, title: e.title }))}

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { Reference, RefKind, Status } from "@/lib/engine/store";
+import Icon from "./Icons";
 
 type Edit = { slug: string; title: string };
 type Slide = { text?: string; visual?: string };
@@ -97,15 +98,15 @@ export default function References({ initial, edits, defaultEdit, generatorOn }:
         <div className="eng-ref-cols">
           <div>
             <div className="eng-meta">1. The reference</div>
-            <textarea
-              className="eng-note"
-              placeholder="Paste links to posts you like (Instagram, TikTok, Pinterest), one per line"
-              value={links}
-              onChange={(e) => setLinks(e.target.value)}
-            />
-            <label className="eng-drop" onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); addFiles(e.dataTransfer.files); }}>
+            <label
+              className={`eng-upload${images.length ? " has-files" : ""}`}
+              onDragOver={(e) => e.preventDefault()}
+              onDrop={(e) => { e.preventDefault(); addFiles(e.dataTransfer.files); }}
+            >
               <input type="file" accept="image/*" multiple hidden onChange={(e) => addFiles(e.target.files)} />
-              <span>Or drop screenshots here, or click to choose (up to 4). Best for Instagram, which hides its previews.</span>
+              <span className="eng-upload-icon"><Icon name="upload" size={24} /></span>
+              <b>Upload screenshots</b>
+              <span>Drag them here or click to choose. Up to 4 images: a post, or frames from a reel.</span>
             </label>
             {images.length ? (
               <div className="eng-ref-thumbs">
@@ -113,10 +114,18 @@ export default function References({ initial, edits, defaultEdit, generatorOn }:
                   <button key={i} type="button" onClick={() => setImages(images.filter((_, j) => j !== i))} title="Remove">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={src} alt="" />
+                    <span>Remove</span>
                   </button>
                 ))}
               </div>
             ) : null}
+            <div className="eng-or"><span>or paste a link</span></div>
+            <textarea
+              className="eng-note eng-links"
+              placeholder="https://www.tiktok.com/… or https://www.instagram.com/p/… (one per line)"
+              value={links}
+              onChange={(e) => setLinks(e.target.value)}
+            />
           </div>
           <div>
             <div className="eng-meta">2. What to make</div>

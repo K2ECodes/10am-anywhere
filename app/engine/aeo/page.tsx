@@ -2,6 +2,7 @@ import { SITE_URL } from "@/lib/seo";
 import { QUESTIONS, ENGINES, currentMonthKey } from "@/lib/engine/aeo";
 import { getCitations } from "@/lib/engine/store";
 import CitationTracker from "@/components/engine/CitationTracker";
+import PageHead from "@/components/engine/PageHead";
 
 export const dynamic = "force-dynamic";
 
@@ -40,14 +41,10 @@ export default async function AeoPage() {
 
   return (
     <>
-      <div className="eng-kicker">Deliverable 01 · Answer Engine Optimisation</div>
-      <h1 className="eng-h1">When someone asks AI, 10am is the answer.</h1>
-      <p className="eng-lede">
-        More of your readers now ask ChatGPT or Perplexity what to buy, wear or book before they search. These
-        foundations make 10amanywhere.com easy for those engines to read, trust and cite, with a calendar of the questions
-        to own and a monthly record of where you appear.
-      </p>
-
+      <PageHead
+        title="AI search"
+        desc="How ChatGPT, Perplexity and Google's AI answers read, trust and cite 10amanywhere.com: what's in place, the questions to own, and where you appear each month."
+      />
       <section className="eng-section">
         <div className="eng-toolbar">
           <div>

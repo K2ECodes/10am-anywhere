@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { MAX_CHARS } from "@/lib/engine/voice-clone";
+import Icon from "./Icons";
 
 // Voiceover videos, made in the browser: pick a video (it never leaves the
 // computer), write the script, hear it in Silke's voice over the picture, then
@@ -127,7 +128,7 @@ export default function VoiceoverVideo() {
       <div className="eng-ref-cols">
         <div>
           <div className="eng-meta">1. Your video</div>
-          <label className="eng-drop">
+          <label className={`eng-upload${videoName ? " has-files" : ""}`}>
             <input
               type="file"
               accept="video/*"
@@ -140,9 +141,11 @@ export default function VoiceoverVideo() {
                 setResult(null);
               }}
             />
-            <span>{videoName ? `${videoName} · choose another` : "Choose a video from this computer. It stays here, nothing is uploaded."}</span>
+            <span className="eng-upload-icon"><Icon name="video" size={24} /></span>
+            <b>{videoName ? videoName : "Choose a video"}</b>
+            <span>{videoName ? "Click to choose another." : "From this computer. It stays here, nothing is uploaded."}</span>
           </label>
-          {videoUrl ? <video ref={preview} src={videoUrl} className="eng-vov-video" controls playsInline /> : null}
+          {videoUrl ? <video ref={preview} src={videoUrl} className="eng-vov-video" style={{ marginTop: 12, borderRadius: 10 }} controls playsInline /> : null}
         </div>
         <div>
           <div className="eng-meta">2. The script</div>

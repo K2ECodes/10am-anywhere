@@ -33,7 +33,7 @@ export default async function GrowthPage() {
   return (
     <>
       <div className="eng-hero-dark">
-        <div className="eng-kicker">Deliverable 03 · Phase Three preview · The Growth Engine</div>
+        <div className="eng-kicker">Phase Three · coming next</div>
         <h1 className="eng-h1">From one post a week to a presence every day.</h1>
         <p className="eng-lede">
           Phase Two gives every edit a voice on three channels. Phase Three turns each edit into a week of content across

@@ -78,7 +78,7 @@ export default function Channels({ initial }: { initial: Channel[] }) {
               <div className="eng-chan-link">
                 <input
                   className="eng-input"
-                  placeholder="Paste the Schedchie connect link"
+                  placeholder="Schedchie link"
                   value={linkDraft[a._key] ?? ""}
                   onChange={(e) => setLinkDraft({ ...linkDraft, [a._key]: e.target.value })}
                 />
