@@ -214,3 +214,69 @@
 .eng-voice-promo b { font-weight: 400; font-style: italic; font-size: 19px; }
 .eng-voice-promo .eng-deliv-go { margin-left: auto; white-space: nowrap; }
 @media (max-width: 700px) { .eng-voice-promo { flex-direction: column; align-items: flex-start; } .eng-voice-promo .eng-deliv-go { margin-left: 0; } }
+
+/* Shared inputs */
+.eng-input { font: inherit; font-size: 15px; padding: 10px 12px; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 0; box-sizing: border-box; min-width: 0; }
+.eng-linkbtn { background: none; border: none; padding: 0; font: inherit; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.eng-drop { display: block; border: 1px dashed var(--line); background: #FDFCFA; padding: 16px; font-size: 14px; color: var(--ink-soft); cursor: pointer; line-height: 1.45; margin-bottom: 12px; }
+.eng-drop:hover { border-color: var(--ink-soft); }
+
+/* Channels */
+.eng-chan-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+.eng-chan { display: flex; flex-direction: column; }
+.eng-chan.is-on { border-color: #9cc3a5; }
+.eng-chan-head { display: grid; grid-template-columns: 44px 1fr; gap: 4px 14px; align-items: center; }
+.eng-chan-head .eng-pill { grid-column: 2; justify-self: start; margin-top: 6px; }
+.eng-chan-mark { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 13px; letter-spacing: .06em; background: #111; }
+.eng-chan-mark.instagram { background: #b8336a; } .eng-chan-mark.tiktok { background: #111; } .eng-chan-mark.threads { background: #333; }
+.eng-chan-mark.pinterest { background: #c8232c; } .eng-chan-mark.youtube { background: #d33; } .eng-chan-mark.facebook { background: #1877f2; }
+.eng-chan-name { font-style: italic; font-size: 20px; }
+.eng-chan-handle { font-size: 14px; color: var(--ink-soft); }
+.eng-chan-copy { font-size: 14px; line-height: 1.5; color: #333; margin: 0 0 14px; }
+.eng-chan-link { display: flex; gap: 8px; }
+.eng-chan-link .eng-input { flex: 1; }
+.eng-chan-foot { margin-top: auto; padding-top: 14px; display: flex; gap: 18px; }
+.eng-chan-add { margin-top: 20px; }
+.eng-chan-addrow { display: grid; grid-template-columns: 160px 200px 1fr auto; gap: 8px; margin-bottom: 12px; }
+.eng-svc h3 { font-weight: 400; font-style: italic; font-size: 22px; margin: 14px 0 6px; }
+.eng-svc p { font-size: 15px; line-height: 1.5; color: #333; margin: 0; }
+
+/* Reference studio */
+.eng-ref-cols { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; }
+.eng-ref-thumbs { display: flex; gap: 8px; flex-wrap: wrap; }
+.eng-ref-thumbs button { border: 1px solid var(--line); padding: 0; background: #fff; cursor: pointer; }
+.eng-ref-thumbs img { width: 72px; height: 90px; object-fit: cover; display: block; }
+.eng-ref-hint { font-size: 13px; color: var(--ink-soft); line-height: 1.45; margin: 10px 0 0; }
+.eng-ref-list { display: grid; gap: 24px; margin-top: 28px; }
+.eng-ref { padding: 0; }
+.eng-ref-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 22px 24px 0; }
+.eng-ref-head h3 { font-weight: 400; font-style: italic; font-size: 26px; margin: 0; }
+.eng-ref-body { display: grid; grid-template-columns: 420px 1fr; gap: 28px; padding: 20px 24px 24px; }
+.eng-ref-visuals { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-self: start; }
+.eng-ref-visuals figure { margin: 0; }
+.eng-ref-visuals figcaption { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 6px; }
+.eng-ref-visuals img, .eng-ref-ph { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; background: var(--soft); }
+.eng-ref-ph { display: grid; place-items: center; text-align: center; font-size: 13px; color: var(--ink-soft); padding: 12px; box-sizing: border-box; }
+.eng-ref-text { font-size: 15px; line-height: 1.55; }
+.eng-ref-idea { font-size: 18px; font-style: italic; margin: 0 0 12px; }
+.eng-ref-why { color: #333; margin: 0 0 12px; }
+.eng-ref-steps { padding-left: 20px; margin: 0 0 12px; }
+.eng-ref-steps li { margin-bottom: 8px; }
+.eng-ref-steps b { font-weight: 600; display: block; }
+.eng-ref-steps small { color: var(--ink-soft); font-size: 13px; }
+.eng-ref-vo { background: #FDFCFA; border: 1px solid var(--line); padding: 14px 16px; margin: 6px 0 4px; }
+.eng-ref-vo p { margin: 0 0 10px; }
+.eng-ref-vo audio { width: 100%; }
+.eng-ref-prods { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.eng-ref-prods span { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); padding: 4px 10px 4px 4px; font-size: 13px; background: #fff; }
+.eng-ref-prods img { width: 30px; height: 38px; object-fit: contain; background: var(--soft); }
+.eng-ref-brief { margin-top: 12px; font-size: 13px; color: var(--ink-soft); }
+.eng-ref-brief summary { cursor: pointer; letter-spacing: .14em; text-transform: uppercase; font-size: 11px; }
+
+/* Voiceover video */
+.eng-vov-video { width: 100%; max-height: 520px; background: #000; display: block; }
+.eng-vov-check { display: flex; gap: 8px; align-items: center; font-size: 14px; margin-top: 12px; }
+
+@media (max-width: 900px) {
+  .eng-chan-addrow, .eng-ref-cols, .eng-ref-body { grid-template-columns: 1fr; }
+}

@@ -165,3 +165,83 @@ export async function getVoiceShowcase(): Promise<{ email: string | null; takes:
   );
   return { email: d?.email ?? null, takes: d?.takes ?? null, poster: d?.poster ?? null };
 }
+
+// ---- Channels (the accounts the engine schedules to, connected through Schedchie) ----
+// One doc. Accounts are connected by the account owner through a Schedchie connect
+// link (sign-in with the platform itself), so no passwords are ever stored here.
+export type Platform = "instagram" | "tiktok" | "threads" | "pinterest" | "youtube" | "facebook";
+export type ChannelStatus = "to-add" | "ready" | "connected";
+export type Channel = {
+  _key: string;
+  platform: Platform;
+  handle: string;
+  kind: "main" | "additional";
+  status: ChannelStatus;
+  connectUrl: string | null;
+  note: string | null;
+  connectedAt: string | null;
+};
+
+export async function getChannels(): Promise<Channel[]> {
+  const d = await fetchLive<{ accounts?: Channel[] } | null>(`*[_id == "engineChannels.main"][0]{ accounts }`);
+  return d?.accounts ?? [];
+}
+
+export async function saveChannels(accounts: Channel[]) {
+  await client.createOrReplace({ _id: "engineChannels.main", _type: "engineChannels", accounts, updatedAt: new Date().toISOString() });
+}
+
+// ---- References: a social post the team likes, recreated as 10am content ----
+export type RefKind = "image" | "carousel" | "video";
+export type Reference = {
+  _id: string;
+  kind: RefKind;
+  links: string[];
+  refImages: string[]; // previews of the reference (uploads or link thumbnails), public URLs
+  editSlug: string | null;
+  brief: string | null;
+  content: Record<string, unknown>;
+  status: Status;
+  note: string | null;
+  createdAt: string;
+  decidedAt: string | null;
+  gen: { state: "off" | "pending" | "done" | "failed"; taskId?: string; image?: string; error?: string };
+};
+
+export async function listReferences(): Promise<Reference[]> {
+  return fetchLive<Reference[]>(`*[_type == "engineReference"] | order(createdAt desc)[0...40]`);
+}
+export async function getReference(id: string): Promise<Reference | null> {
+  return fetchLive<Reference | null>(`*[_type == "engineReference" && _id == $id][0]`, { id });
+}
+export async function createReference(r: Omit<Reference, "_id" | "createdAt" | "decidedAt" | "status" | "note">) {
+  const id = `engineReference.${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+  return client.create({ _id: id, _type: "engineReference", ...r, status: "review", note: null, createdAt: new Date().toISOString(), decidedAt: null }) as unknown as Promise<Reference>;
+}
+export async function updateReference(id: string, set: Partial<Pick<Reference, "status" | "note" | "gen" | "content">>) {
+  const extra = set.status ? { decidedAt: new Date().toISOString() } : {};
+  return client.patch(id).set({ ...set, ...extra }).commit() as unknown as Promise<Reference>;
+}
+
+// Store an image (an upload, a link preview or a generated result) as a Sanity
+// asset, so the engine keeps it after the source link or the generator's URL expires.
+export async function storeImage(data: Buffer, filename: string): Promise<string> {
+  const a = await client.assets.upload("image", data, { filename });
+  return a.url;
+}
+
+// The edits the engine can feature, newest first, with their products.
+export async function listEditsWithProducts(limit = 6) {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const rows = await fetchLive<any[]>(`*[_type == "edit" && status == "published"] | order(coalesce(publishDate, _createdAt) desc)[0...${Math.max(1, Math.min(20, Math.floor(limit)))}]{
+    "slug": slug.current, title,
+    "products": coalesce(featuredProducts, sections[].products)[]->[active != false]{ "slug": coalesce(slug.current, _id), brand, "name": productName, price, currency, "image": primaryImage }
+  }`);
+  return rows.map((e) => ({
+    slug: e.slug as string,
+    title: e.title as string,
+    products: ((e.products ?? []) as { slug: string; brand: string; name: string; price: number; currency: string; image: unknown }[])
+      .filter(Boolean)
+      .map((p) => ({ ...p, image: p.image ? urlForImage(p.image as never) ?? null : null })),
+  }));
+}

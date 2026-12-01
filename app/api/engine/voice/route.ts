@@ -5,8 +5,8 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
-// Speaks a line in Silke's cloned voice (a HeyGen Voice instant clone made from her own
-// recordings) or the stock Joanna voice. Returns a WAV the team can play, download and use in a reel.
+// Speaks a line in one of the founders' cloned voices (HeyGen Voice instant clones made
+// from their own recordings; Silke's is live). Returns a WAV to play, download or lay over a video.
 // Behind the engine password (middleware); the HeyGen key never leaves the server.
 export async function POST(req: Request) {
   const key = process.env.HEYGEN_API_KEY;

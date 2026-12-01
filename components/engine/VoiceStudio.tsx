@@ -62,6 +62,7 @@ export default function VoiceStudio() {
       </div>
       <div className="eng-toolbar" style={{ marginTop: 16, marginBottom: 0 }}>
         <div className="eng-btns">
+        {Object.keys(VOICES).length > 1 ? (
         <div className="eng-voice-delivery" role="radiogroup" aria-label="Voice">
           {(Object.keys(VOICES) as VoiceKey[]).map((v) => (
             <button key={v} type="button" role="radio" aria-checked={voice === v}
@@ -70,6 +71,7 @@ export default function VoiceStudio() {
             </button>
           ))}
         </div>
+        ) : null}
         <div className="eng-voice-delivery" role="radiogroup" aria-label="Delivery">
           {(Object.keys(DELIVERY) as Delivery[]).map((d) => (
             <button key={d} type="button" role="radio" aria-checked={delivery === d}
